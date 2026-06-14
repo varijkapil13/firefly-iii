@@ -28,5 +28,29 @@ Route::group(
             'uses' => 'SavingsRateWidgetController@trend',
             'as'   => 'widgets.savings-rate',
         ]);
+        Route::get('widgets/cash-flow-forecast', [
+            'uses' => 'CashFlowForecastController@forecast',
+            'as'   => 'widgets.cash-flow-forecast',
+        ]);
+        Route::get('widgets/spending-heatmap', [
+            'uses' => 'SpendingHeatmapController@index',
+            'as'   => 'widgets.spending-heatmap',
+        ]);
+        Route::get('widgets/subscriptions-audit', [
+            'uses' => 'SubscriptionsAuditController@index',
+            'as'   => 'widgets.subscriptions-audit',
+        ]);
+        Route::get('widgets/anomalies', [
+            'uses' => 'AnomaliesController@index',
+            'as'   => 'widgets.anomalies',
+        ]);
+        Route::get('widgets/period-comparison', [
+            'uses' => 'PeriodComparisonController@compare',
+            'as'   => 'widgets.period-comparison',
+        ]);
+        Route::get('palette/search', [
+            'uses' => 'CommandPaletteController@search',
+            'as'   => 'palette.search',
+        ]);
     }
 );

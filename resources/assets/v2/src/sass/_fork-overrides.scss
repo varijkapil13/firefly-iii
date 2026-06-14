@@ -122,6 +122,183 @@ body {
     100% { background-position: -200% 0; }
 }
 
+// 4. Mobile bottom navigation — only renders on small screens via d-md-none.
+.ff-fork-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    background: var(--ff-fork-surface);
+    border-top: 1px solid var(--ff-fork-border);
+    padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom, 0)) 0.5rem;
+    z-index: 1030;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+
+    &__item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem 0.25rem;
+        color: var(--ff-fork-text-muted);
+        text-decoration: none;
+        font-size: 0.6875rem;
+        gap: 0.25rem;
+        transition: color 120ms ease-in-out;
+
+        em {
+            font-size: 1.125rem;
+        }
+
+        &:hover,
+        &:focus {
+            color: var(--ff-fork-accent);
+        }
+
+        &--primary {
+            color: #fff;
+            background: var(--ff-fork-accent);
+            border-radius: 999px;
+            max-width: 56px;
+            height: 56px;
+            margin: -0.75rem 0.5rem 0;
+            flex: 0 0 auto;
+            box-shadow: 0 4px 12px rgba(30, 101, 129, 0.35);
+
+            em {
+                font-size: 1.5rem;
+            }
+
+            &:hover {
+                color: #fff;
+            }
+        }
+    }
+}
+
+// Push main content up so it isn't hidden behind the bottom nav on mobile.
+@media (max-width: 767.98px) {
+    body.layout-fixed,
+    .app-main {
+        padding-bottom: 80px;
+    }
+}
+
+// 5. Command palette — fullscreen modal with backdrop.
+[x-cloak] { display: none !important; }
+
+.ff-fork-palette {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh 1rem 1rem;
+    pointer-events: auto;
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(2px);
+    }
+
+    &__dialog {
+        position: relative;
+        width: 100%;
+        max-width: 560px;
+        background: var(--ff-fork-surface-elevated);
+        border: 1px solid var(--ff-fork-border);
+        border-radius: var(--ff-fork-radius-lg);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+    }
+
+    &__search {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.875rem 1rem;
+        border-bottom: 1px solid var(--ff-fork-border);
+        color: var(--ff-fork-text-muted);
+    }
+
+    &__input {
+        flex: 1;
+        border: 0;
+        outline: none;
+        background: transparent;
+        font-size: 0.9375rem;
+        color: var(--ff-fork-text);
+
+        &::placeholder {
+            color: var(--ff-fork-text-muted);
+        }
+    }
+
+    &__kbd,
+    &__hint kbd {
+        font-family: var(--ff-fork-font-mono);
+        font-size: 0.6875rem;
+        padding: 2px 6px;
+        background: var(--ff-fork-surface-muted);
+        border: 1px solid var(--ff-fork-border);
+        border-radius: 4px;
+        color: var(--ff-fork-text-muted);
+    }
+
+    &__results {
+        max-height: 50vh;
+        overflow-y: auto;
+        padding: 0.5rem 0;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 1rem;
+        color: var(--ff-fork-text);
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 0.875rem;
+
+        &--active {
+            background: var(--ff-fork-accent-soft);
+            color: var(--ff-fork-accent);
+        }
+    }
+
+    &__icon {
+        width: 1.25rem;
+        color: var(--ff-fork-text-muted);
+    }
+
+    &__label {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__meta {
+        font-size: 0.75rem;
+        color: var(--ff-fork-text-muted);
+    }
+
+    &__hint {
+        padding: 0.75rem 1rem;
+        font-size: 0.75rem;
+        color: var(--ff-fork-text-muted);
+        border-top: 1px solid var(--ff-fork-border);
+    }
+}
+
 // 3. Mobile: subtle improvements without restructuring upstream nav
 @media (max-width: 575.98px) {
     .ff-fork-card {

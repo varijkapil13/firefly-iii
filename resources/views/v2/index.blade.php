@@ -6,10 +6,27 @@
         <div class="container-fluid">
             @include('partials.dashboard.boxes')
 
+            <!-- fork-only: period-over-period strip -->
+            <div class="row mb-2">
+                @include('partials.dashboard.fork-comparison')
+            </div>
+
             <!-- fork-only: net worth + savings rate widgets -->
             <div class="row mb-2">
                 @include('partials.dashboard.fork-net-worth')
                 @include('partials.dashboard.fork-savings-rate')
+            </div>
+
+            <!-- fork-only: cash flow forecast + spending heatmap -->
+            <div class="row mb-2">
+                @include('partials.dashboard.fork-cash-flow')
+                @include('partials.dashboard.fork-heatmap')
+            </div>
+
+            <!-- fork-only: subscriptions audit + anomalies -->
+            <div class="row mb-2">
+                @include('partials.dashboard.fork-subscriptions')
+                @include('partials.dashboard.fork-anomalies')
             </div>
 
             <!-- row with account, budget and category data -->

@@ -70,6 +70,9 @@
     </title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{-- fork-only: PWA manifest + theme color --}}
+    <link rel="manifest" href="fork-manifest.webmanifest">
+    <meta name="theme-color" content="#1e6581">
     @yield('styles')
     @vite(['src/sass/app.scss'])
 

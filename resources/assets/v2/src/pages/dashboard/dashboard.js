@@ -30,6 +30,11 @@ import piggies from './piggies.js';
 // fork-only widgets
 import forkNetWorth from './fork-net-worth.js';
 import forkSavingsRate from './fork-savings-rate.js';
+import forkCashFlow from './fork-cash-flow.js';
+import forkHeatmap from './fork-heatmap.js';
+import forkSubscriptions from './fork-subscriptions.js';
+import forkAnomalies from './fork-anomalies.js';
+import forkComparison from './fork-comparison.js';
 import {
     ArcElement,
     BarController,
@@ -100,7 +105,12 @@ const comps = {
     piggies,
     // fork-only
     forkNetWorth,
-    forkSavingsRate
+    forkSavingsRate,
+    forkCashFlow,
+    forkHeatmap,
+    forkSubscriptions,
+    forkAnomalies,
+    forkComparison
 };
 
 showInternalsButton();

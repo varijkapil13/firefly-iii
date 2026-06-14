@@ -70,6 +70,9 @@ export default defineConfig(({command, mode, isSsrBuild, isPreview}) => {
                     'src/pages/transactions/edit.js',
                     'src/pages/transactions/show.js',
                     'src/pages/transactions/index.js',
+
+                    // fork-only global (palette, PWA, etc.)
+                    'src/pages/fork/global.js',
                 ],
                 publicDirectory: '../../../public',
                 refresh: true,

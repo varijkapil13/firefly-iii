@@ -134,6 +134,10 @@
 
     <!--end::Footer-->
 </div>
+<!-- fork-only: mobile bottom nav + command palette -->
+@include('partials.layout.fork-mobile-nav')
+@include('partials.layout.fork-palette')
+@vite(['src/pages/fork/global.js'])
 @include('partials.layout.scripts')
 </body>
 
