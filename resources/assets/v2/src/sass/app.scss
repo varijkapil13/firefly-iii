@@ -46,6 +46,10 @@ $success: #64B624 !default;
 @use '@fortawesome/fontawesome-free/scss/brands.scss' as fa-brands;
 @use '@fortawesome/fontawesome-free/scss/regular.scss' as fa-regular;
 
+// fork-only: additive design tokens and visual polish (see _fork-tokens.scss)
+@use 'fork-tokens';
+@use 'fork-overrides';
+
 
 // some local CSS
 .skip-links {display: none;}

@@ -1,0 +1,133 @@
+// Fork-only visual polish. Additive: only adds new selectors or scoped tweaks.
+// Anything global is reversible by removing this file.
+
+// 1. Typography: Inter for UI, JetBrains Mono with tabular figures for money.
+//    Inter is loaded from Google Fonts via head; if it fails to load, the
+//    system fallback chain in --ff-fork-font-sans keeps things sensible.
+body {
+    font-family: var(--ff-fork-font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+// Currency / numeric values render with tabular numerals so columns line up.
+.ff-fork-money,
+.small-box .inner h4,
+.small-box .inner h3,
+.small-box .small-box-footer {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+
+// 2. Card polish — only applied to fork-specific cards so upstream stays intact.
+.ff-fork-card {
+    background: var(--ff-fork-surface);
+    border: 1px solid var(--ff-fork-border);
+    border-radius: var(--ff-fork-radius-md);
+    padding: var(--ff-fork-space-6);
+    height: 100%;
+    box-shadow: none;
+    transition: border-color 120ms ease-in-out;
+
+    &:hover {
+        border-color: color-mix(in srgb, var(--ff-fork-accent) 40%, var(--ff-fork-border));
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: var(--ff-fork-space-4);
+    }
+
+    &__title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ff-fork-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 0;
+    }
+
+    &__metric {
+        font-family: var(--ff-fork-font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: var(--ff-fork-text);
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    &__sub {
+        margin-top: var(--ff-fork-space-2);
+        font-size: 0.8125rem;
+        color: var(--ff-fork-text-muted);
+    }
+
+    &__chart {
+        margin-top: var(--ff-fork-space-4);
+        position: relative;
+        height: 120px;
+    }
+
+    &__delta {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--ff-fork-space-1);
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+
+        &--up {
+            color: var(--ff-fork-success);
+            background: var(--ff-fork-success-soft);
+        }
+
+        &--down {
+            color: var(--ff-fork-danger);
+            background: var(--ff-fork-danger-soft);
+        }
+
+        &--flat {
+            color: var(--ff-fork-text-muted);
+            background: var(--ff-fork-surface-muted);
+        }
+    }
+
+    &__empty {
+        color: var(--ff-fork-text-muted);
+        font-size: 0.875rem;
+        text-align: center;
+        padding: var(--ff-fork-space-6) 0;
+    }
+
+    &__skeleton {
+        background: linear-gradient(
+            90deg,
+            var(--ff-fork-surface-muted) 0%,
+            color-mix(in srgb, var(--ff-fork-surface-muted) 60%, transparent) 50%,
+            var(--ff-fork-surface-muted) 100%
+        );
+        background-size: 200% 100%;
+        animation: ff-fork-shimmer 1.4s ease-in-out infinite;
+        border-radius: var(--ff-fork-radius-sm);
+        height: 1.5rem;
+    }
+}
+
+@keyframes ff-fork-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+// 3. Mobile: subtle improvements without restructuring upstream nav
+@media (max-width: 575.98px) {
+    .ff-fork-card {
+        padding: var(--ff-fork-space-4);
+    }
+    .ff-fork-card__metric {
+        font-size: 1.5rem;
+    }
+}

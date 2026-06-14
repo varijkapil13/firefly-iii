@@ -6,6 +6,12 @@
         <div class="container-fluid">
             @include('partials.dashboard.boxes')
 
+            <!-- fork-only: net worth + savings rate widgets -->
+            <div class="row mb-2">
+                @include('partials.dashboard.fork-net-worth')
+                @include('partials.dashboard.fork-savings-rate')
+            </div>
+
             <!-- row with account, budget and category data -->
             <div class="row mb-2" x-data="accounts" x-bind="eventListeners">
                 <!-- column with 3 charts -->

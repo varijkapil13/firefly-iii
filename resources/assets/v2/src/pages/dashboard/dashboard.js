@@ -27,6 +27,9 @@ import categories from './categories.js';
 import sankey from './sankey.js';
 import subscriptions from './subscriptions.js';
 import piggies from './piggies.js';
+// fork-only widgets
+import forkNetWorth from './fork-net-worth.js';
+import forkSavingsRate from './fork-savings-rate.js';
 import {
     ArcElement,
     BarController,
@@ -94,7 +97,10 @@ const comps = {
     categories,
     sankey,
     subscriptions,
-    piggies
+    piggies,
+    // fork-only
+    forkNetWorth,
+    forkSavingsRate
 };
 
 showInternalsButton();

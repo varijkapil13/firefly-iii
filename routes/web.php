@@ -1467,3 +1467,6 @@ Route::group(
         //        Route::post('set-order/{bill}', ['uses' => 'Bill\IndexController@setOrder', 'as' => 'set-order']);
     }
 );
+
+// fork-only routes (UI/UX widgets) — kept in a separate file so upstream merges are clean.
+require __DIR__.'/fork.php';

@@ -1,0 +1,64 @@
+// Fork-only design tokens. Loaded after AdminLTE / Bootstrap so values cascade.
+// This file is intentionally additive: it never alters upstream variables, it
+// only redefines CSS custom properties at the document root.
+
+:root {
+    // typography
+    --ff-fork-font-sans:
+        "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        system-ui, sans-serif;
+    --ff-fork-font-mono:
+        "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+        monospace;
+
+    // spacing scale (4px base grid)
+    --ff-fork-space-1: 0.25rem;
+    --ff-fork-space-2: 0.5rem;
+    --ff-fork-space-3: 0.75rem;
+    --ff-fork-space-4: 1rem;
+    --ff-fork-space-6: 1.5rem;
+    --ff-fork-space-8: 2rem;
+
+    // radii
+    --ff-fork-radius-sm: 4px;
+    --ff-fork-radius-md: 8px;
+    --ff-fork-radius-lg: 12px;
+
+    // semantic surfaces (light theme defaults)
+    --ff-fork-surface: #ffffff;
+    --ff-fork-surface-elevated: #ffffff;
+    --ff-fork-surface-muted: #f7f8fa;
+    --ff-fork-border: #e6e8eb;
+    --ff-fork-text: #111418;
+    --ff-fork-text-muted: #5b6470;
+
+    // accent colors mirror Firefly's primary/success/danger but exposed as tokens
+    --ff-fork-accent: #1e6581;
+    --ff-fork-accent-soft: rgba(30, 101, 129, 0.12);
+    --ff-fork-success: #64b624;
+    --ff-fork-success-soft: rgba(100, 182, 36, 0.12);
+    --ff-fork-danger: #cd5029;
+    --ff-fork-danger-soft: rgba(205, 80, 41, 0.12);
+
+    // chart palette (sequential, color-blind safer than AdminLTE defaults)
+    --ff-fork-chart-1: #1e6581;
+    --ff-fork-chart-2: #64b624;
+    --ff-fork-chart-3: #f0a500;
+    --ff-fork-chart-4: #cd5029;
+    --ff-fork-chart-5: #6f42c1;
+    --ff-fork-chart-6: #20c997;
+}
+
+// dark theme overrides via Bootstrap 5 attribute
+[data-bs-theme="dark"] {
+    --ff-fork-surface: #1a1d21;
+    --ff-fork-surface-elevated: #22262b;
+    --ff-fork-surface-muted: #15171a;
+    --ff-fork-border: #2c3036;
+    --ff-fork-text: #e7eaee;
+    --ff-fork-text-muted: #9aa3ad;
+
+    --ff-fork-accent-soft: rgba(94, 173, 207, 0.18);
+    --ff-fork-success-soft: rgba(133, 215, 70, 0.18);
+    --ff-fork-danger-soft: rgba(229, 110, 71, 0.2);
+}
