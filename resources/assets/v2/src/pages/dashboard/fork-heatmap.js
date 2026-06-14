@@ -19,6 +19,9 @@ export default () => ({
         ["@convert-to-primary.window"]() {
             this.load();
         },
+        ["@fork-theme-changed.window"]() {
+            this.cells = [...this.cells];
+        },
     },
 
     init() {

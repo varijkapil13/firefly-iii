@@ -25,6 +25,13 @@ export default () => ({
         ["@convert-to-primary.window"]() {
             this.load();
         },
+        ["@fork-theme-changed.window"]() {
+            if (this.chart) {
+                this.chart.destroy();
+                this.chart = null;
+                this.$nextTick(() => this.renderChart());
+            }
+        },
     },
 
     get totalInFormatted() {

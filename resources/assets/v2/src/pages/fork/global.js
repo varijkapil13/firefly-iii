@@ -98,3 +98,18 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
         });
     });
 }
+
+// Re-render fork charts when the user toggles dark/light mode so the palette
+// stays coherent. We dispatch a custom event the widgets listen for.
+const themeObserver = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+        if (m.attributeName === "data-bs-theme") {
+            window.dispatchEvent(new CustomEvent("fork-theme-changed"));
+            return;
+        }
+    }
+});
+themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-bs-theme"],
+});
